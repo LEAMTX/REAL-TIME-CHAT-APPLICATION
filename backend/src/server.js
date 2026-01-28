@@ -1,13 +1,26 @@
 //const express = require('express');
 import express from "express";
 import dotenv from "dotenv";
+import path from "path"
 import authRoutes from "./routes/auth.routes.js";
+import messageRoutes from "./routes/message.route.js"
+
 dotenv.config();
 const app = express();
+const __dirname = path.resolve()
 //console.log le .env
 const PORT = process.env.PORT || 3000 ;  //si port undifined force 3000
 // GET SERT À. TESTER IL FAUDRA TOUT PASCULER EN POST APRES
-    app.use("/api/auth", authRoutes);
+app.use("/api/auth", authRoutes); //important pour les post plus tard 
+app.use("/api/messages", messageRoutes); //important pour les post plus tard 
 
-    app.listen(PORT,() => console.log("Server running on port :" + PORT)); //s'actualise avec le package nodemon l'affichage dans le terminal 
+//make ready for deployement 
+if (process.env.NODE_ENV ==="production") {
+    app.use(express.static(path.join(__dirname, "../frontend/dist"))); // take the dist folder under the frontend and make it are static assets if we are in production
+
+    // any other api routes will like to serve index.html file
+    app.get("*", (req, res) => res.sendFile(path.join(__dirname, "../frontend","dist","index.html")));
+}
+
+app.listen(PORT,() => console.log("Server running on port :" + PORT)); //s'actualise avec le package nodemon l'affichage dans le terminal 
 
