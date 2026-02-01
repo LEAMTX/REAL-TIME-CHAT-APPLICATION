@@ -1,15 +1,25 @@
 //const express = require('express');
 import express from "express";
 import dotenv from "dotenv";
+
+
 import path from "path"
 import authRoutes from "./routes/auth.routes.js";
 import messageRoutes from "./routes/message.route.js"
+import { connectDB } from "./lib/db.js";
 
 dotenv.config();
+console.log("MONGODB_URL =", process.env.MONGODB_URL);
+
 const app = express();
 const __dirname = path.resolve()
 //console.log le .env
 const PORT = process.env.PORT || 3000 ;  //si port undifined force 3000
+app.use(express.json()) //req.body sigin informations from auth.controller 
+
+
+
+
 // GET SERT À. TESTER IL FAUDRA TOUT PASCULER EN POST APRES
 app.use("/api/auth", authRoutes); //important pour les post plus tard 
 app.use("/api/messages", messageRoutes); //important pour les post plus tard 
@@ -22,5 +32,8 @@ if (process.env.NODE_ENV ==="production") {
     app.get("*", (req, res) => res.sendFile(path.join(__dirname, "../frontend","dist","index.html")));
 }
 
-app.listen(PORT,() => console.log("Server running on port :" + PORT)); //s'actualise avec le package nodemon l'affichage dans le terminal 
+app.listen(PORT,() => {
+console.log("Server running on port :" + PORT);
+connectDB();
+}); //s'actualise avec le package nodemon l'affichage dans le terminal 
 

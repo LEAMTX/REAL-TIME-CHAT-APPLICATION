@@ -1,14 +1,10 @@
 import express from "express";
+import { signup} from "../controller/auth.controller.js";
 
 const router = express.Router();
 
-router.get("/signup", (req, res) => { 
-    res.send("Signup endpoint ");
-     return res.status(200).json({
-    message: "Login endpoint reached",
-    description: "This endpoint will authenticate a user and return a token"
-});
-});
+router.post("/signup", signup ) ;
+ 
 
 router.get("/login", (req, res) => { 
     res.send("Login endpoint");
