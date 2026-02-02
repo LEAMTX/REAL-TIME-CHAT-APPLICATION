@@ -1,6 +1,7 @@
 //const express = require('express');
 import express from "express";
-import dotenv from "dotenv";
+// import dotenv from "dotenv";
+import { ENV } from "./lib/env.js";
 
 
 import path from "path"
@@ -8,13 +9,13 @@ import authRoutes from "./routes/auth.routes.js";
 import messageRoutes from "./routes/message.route.js"
 import { connectDB } from "./lib/db.js";
 
-dotenv.config();
-console.log("MONGODB_URL =", process.env.MONGODB_URL);
+// dotenv.config();
+console.log("MONGODB_URL =", ENV.MONGODB_URL);
 
 const app = express();
 const __dirname = path.resolve()
 //console.log le .env
-const PORT = process.env.PORT || 3000 ;  //si port undifined force 3000
+const PORT = ENV.PORT || 3000 ;  //si port undifined force 3000
 app.use(express.json()) //req.body sigin informations from auth.controller 
 
 
@@ -25,7 +26,7 @@ app.use("/api/auth", authRoutes); //important pour les post plus tard
 app.use("/api/messages", messageRoutes); //important pour les post plus tard 
 
 //make ready for deployement 
-if (process.env.NODE_ENV ==="production") {
+if (ENV.NODE_ENV ==="production") {
     app.use(express.static(path.join(__dirname, "../frontend/dist"))); // take the dist folder under the frontend and make it are static assets if we are in production
 
     // any other api routes will like to serve index.html file
