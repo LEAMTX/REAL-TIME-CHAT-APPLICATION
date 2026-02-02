@@ -1,0 +1,36 @@
+services:
+  # ============================================
+  # SERVICE BACKEND (Node/Express)
+  # ============================================
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: messenger_backend
+    ports:
+      - "3000:3000"
+    env_file:
+      - ./backend/.env
+    networks:
+      - messenger_network
+    restart: unless-stopped
+
+  # ============================================
+  # SERVICE FRONTEND (Vite build servi par Nginx)
+  # ============================================
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: messenger_frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    networks:
+      - messenger_network
+    restart: unless-stopped
+
+networks:
+  messenger_network:
+    driver: bridge
