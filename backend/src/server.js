@@ -10,7 +10,7 @@ import messageRoutes from "./routes/message.route.js"
 import { connectDB } from "./lib/db.js";
 
 // dotenv.config();
-console.log("MONGODB_URL =", ENV.MONGODB_URL);
+console.log("MONGODB_URI =", ENV.MONGODB_URI);
 
 const app = express();
 const __dirname = path.resolve()

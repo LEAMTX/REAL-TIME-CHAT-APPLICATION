@@ -1,6 +1,6 @@
 import jwt from "jsonwebtoken";
 //token created when the user is created, and the res contain the token , and is the back to the client thanks to the cookie with this token inside
-import {ENV} from "./env";
+import {ENV} from "./env.js";
 
 export const generateToken = (userId, res) => {
 const token = jwt.sign({userId},ENV.JWT_SECRET,
