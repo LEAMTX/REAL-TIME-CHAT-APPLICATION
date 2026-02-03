@@ -2,6 +2,7 @@
 import express from "express";
 // import dotenv from "dotenv";
 import { ENV } from "./lib/env.js";
+import cookieParser from "cookie-parser";
 
 
 import path from "path"
@@ -17,7 +18,7 @@ const __dirname = path.resolve()
 //console.log le .env
 const PORT = ENV.PORT || 3000 ;  //si port undifined force 3000
 app.use(express.json()) //req.body sigin informations from auth.controller 
-
+app.use(cookieParser())
 
 
 
