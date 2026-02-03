@@ -1,12 +1,16 @@
 import express from "express";
 import { signup, login, logout, updateProfile} from "../controller/auth.controller.js";
 import { protectRoute } from "../../middlewear/auth.middleware.js";
-
+import { arcjetProtection } from "../../middlewear/arcjet.middleware.js";
 const router = express.Router();
-
+ //first run , instead of add arcjetProtection one by one into all my routes
+ router.use(arcjetProtection); 
+router.get("/test", arcjetProtection, (req,res) => {
+    res.status(200).json({message:"Test route"});
+});
 router.post("/signup", signup ) ;
  
-router.post("/login", login); //cookies
+router.post("/login",login); //cookies
     
 router.post("/logout", logout); //post method for logout is the best practice
 
