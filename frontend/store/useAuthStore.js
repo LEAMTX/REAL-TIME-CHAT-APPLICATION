@@ -7,7 +7,7 @@ export const useAuthStore = create((set, get)=> ({
 authUser: null,
 isCheckingAuth:true,
 isSigningUp: false,
-//   isLoggingIn: false,
+isLoggingIn: false,
 //   socket: null,
 //   onlineUsers: [],
 checkAuth: async () => {
@@ -37,4 +37,34 @@ checkAuth: async () => {
       set({ isSigningUp: false });
     }
   },
+  login: async (data) => {
+    set({ isLoggingIn: true });
+    try {
+      const res = await axiosInstance.post("/auth/login", data);
+      set({ authUser: res.data });
+
+      toast.success("Logged in successfully");
+
+    //   get().connectSocket();
+    } catch (error) {
+      toast.error(error.response.data.message);
+    } finally {
+      set({ isLoggingIn: false });
+    }
+  },
+   logout: async () => {
+  try {
+    const res = await axiosInstance.post("/auth/logout");
+    console.log(res.data); // { message: "Logged out successfully" }
+    set({ authUser: null });
+    toast.success("Logged out successfully");
+  } catch (error) {
+    console.log("Logout error:", error);
+    toast.error("Error logging out");
+  } finally {
+    return Promise.resolve(); // garantit que await fonctionne
+  }
+}
+
+
 }))
