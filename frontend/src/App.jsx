@@ -1,23 +1,29 @@
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 import ChatPage from "../pages/ChatPage";
 import LoginPage from "../pages/LoginPage";
 import SignUpPage from "../pages/SignUpPage";
 import { useAuthStore } from "../store/useAuthStore";
-// import { useEffect } from "react";
+import { useEffect } from "react";
+import PageLoader from "./component/PageLoader";
+import Toaster from "react-hot-toast";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+
 // import PageLoader from "./components/PageLoader";
 
 function App(){
-  //  const { checkAuth, isCheckingAuth, authUser } = useAuthStore();
+   const { checkAuth, isCheckingAuth, authUser } = useAuthStore();
 
-  // useEffect(() => {
-  //   checkAuth();
-  // }, [checkAuth]);
+  useEffect(() => {
+    checkAuth();
+  }, [checkAuth]);
 
+    if (isCheckingAuth) return < PageLoader />;
   // if (isCheckingAuth) return <PageLoader />;
- const { authUser, login, isLoggedIn}  = useAuthStore();
+//  const { authUser, login, isLoggedIn}  = useAuthStore();
  console.log("auth user", authUser)
- console.log("is logged in", isLoggedIn)
- 
+//  console.log("is logged in", isLoggedIn)
+  
 
  return (
     <div className="min-h-screen bg-slate-900 relative flex items-center justify-center p-4 overflow-hidden">
@@ -26,13 +32,14 @@ function App(){
       <div className="absolute top-0 -left-4 size-96 bg-pink-500 opacity-20 blur-[100px]" />
       <div className="absolute bottom-0 -right-4 size-96 bg-cyan-500 opacity-20 blur-[100px]" />
 
-    <button onClick={login} className="z-10">login button</button>
-  
+    {/* <button onClick={login} className="z-10">login button</button> */}
+    <ToastContainer />
       <Routes>
-        <Route path="/" element={<LoginPage  />} />
-        <Route path="/signup" element={<SignUpPage />} />
-        <Route path="/chat" element={<ChatPage  />} />
+        <Route path="/" element={ authUser? <ChatPage/> : <Navigate to={"/login"}  />} />
+        <Route path="/login" element={!authUser?<LoginPage /> : <Navigate to={"/"}  />  } />
+        <Route path="/signup" element={!authUser? <SignUpPage  /> : <Navigate to={"/"}  /> }/>
       </Routes>
+      <Toaster/>
     </div>
   )
 }
