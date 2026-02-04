@@ -32,7 +32,7 @@ async function seedDatabase() {
       },
       {
         email: "diana@test.com",
-        fullName: "Diana Leroy",
+        fullName: "Diana Leroye",
         password: "password123",
         profilePic: "",
       },
