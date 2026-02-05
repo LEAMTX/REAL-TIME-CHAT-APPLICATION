@@ -3,14 +3,15 @@ import { useAuthStore } from "../store/useAuthStore";
 import { useChatStore } from "../store/useChatStore";
 
 import BorderAnimatedContainer from "../src/component/BorderAnimatedContainer"; //ok
-import ProfileHeader from "../components/ProfileHeader";
-import ActiveTabSwitch from "../components/ActiveTabSwitch";
-import ChatsList from "../components/ChatsList";
-import ContactList from "../components/ContactList";
-import ChatContainer from "../components/ChatContainer";
-import NoConversationPlaceholder from "../components/NoConversationPlaceholder";
+import ProfileHeader from "../src/component/ProfileHeader";
+import ActiveTabSwitch from "../src/component/ActiveTabSwitch";
+import ChatsList from "../src/component/ChatsList";
+import ContactList from "../src/component/ContactList";
+import ChatContainer from "../src/component/ChatContainer";
+import NoConversationPlaceholder from "../src/component/NoConversationPlaceholder";
 
 function ChatPage() {
+
   const { activeTab, selectedUser } = useChatStore();
 
   const logout = useAuthStore((state) => state.logout);
@@ -26,7 +27,7 @@ function ChatPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-900 relative flex items-center justify-center p-4 overflow-hidden">
+    <div className="min-h-screen bg-slate-900 relative flex items-center justify-center p-4 overflow-hidden text-white">
       {/* bouton logout */}
       <div className="absolute top-4 right-4 z-20">
         <button
@@ -37,7 +38,7 @@ function ChatPage() {
         </button>
       </div>
 
-      {/* contenu principal (UI chat) */}
+      {/* contenu principal chat */}
       <div className="relative w-full max-w-6xl h-[800px] z-10">
         <BorderAnimatedContainer>
           {/* LEFT SIDE */}
@@ -53,6 +54,7 @@ function ChatPage() {
           {/* RIGHT SIDE */}
           <div className="flex-1 flex flex-col bg-slate-900/50 backdrop-blur-sm">
             {selectedUser ? <ChatContainer /> : <NoConversationPlaceholder />}
+            {/* if no selected user, there is no conversation in the folder */}
           </div>
         </BorderAnimatedContainer>
       </div>
