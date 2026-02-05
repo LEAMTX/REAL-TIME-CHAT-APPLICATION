@@ -31,7 +31,7 @@ describe("Message Routes", () => {
   it("GET /messages/chats should return chat partners", async () => {
     const res = await request(app).get("/messages/chats");
     expect(res.statusCode).toBe(200);
-    expect(res.body.msg).toBe("Chat partnes");
+    expect(res.body.msg).toBe("Chat partners");
   });
 
   it("GET /messages/:id should return messages for a user", async () => {
