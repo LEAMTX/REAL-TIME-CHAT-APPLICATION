@@ -11,8 +11,8 @@
   "test:once": "jest --config jest.config.mjs",
   "test:routes": "jest tests/message.route.test.js --config jest.config.mjs",
   "test:coverage": "jest --coverage --config jest.config.mjs"
-}
-,
+},
+
   "keywords": [],
   "type": "module",
   "author": "",

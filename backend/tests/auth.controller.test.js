@@ -24,7 +24,7 @@ const mockResponse = () => {
 
 describe("Auth Controller - signup", () => {
 
-  test("should return 400 if fields missing", async () => {
+  test("should return 400 if fields missinge", async () => {
     const req = { body: { email: "test@test.com" } };
     const res = mockResponse();
 
