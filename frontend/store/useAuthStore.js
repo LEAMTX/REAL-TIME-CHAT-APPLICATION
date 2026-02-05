@@ -9,7 +9,7 @@ isCheckingAuth:true,
 isSigningUp: false,
 isLoggingIn: false,
 //   socket: null,
-//   onlineUsers: [],
+  onlineUsers: [],
 checkAuth: async () => {
     try {
       const res = await axiosInstance.get("/auth/check"); //base url already /api, so /api/auth/check
@@ -64,7 +64,21 @@ checkAuth: async () => {
   } finally {
     return Promise.resolve(); // garantit que await fonctionne
   }
-}
+},
+updateProfile: async (data) => {
+  try {
+    const res = await axiosInstance.put("/auth/update-profile", data);
+    set({ authUser: res.data });
+    toast.success("Profile updated successfully");
+  } catch (error) {
+    console.log("Error in update profile:", error);
+    const message =
+      error?.response?.data?.message ||
+      error?.message ||
+      "Error updating profile";
+    toast.error(message);
+  }
+},
 
 
 }))

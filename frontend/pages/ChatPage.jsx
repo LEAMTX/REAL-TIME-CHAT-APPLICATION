@@ -14,29 +14,29 @@ function ChatPage() {
 
   const { activeTab, selectedUser } = useChatStore();
 
-  const logout = useAuthStore((state) => state.logout);
-  const navigate = useNavigate();
+  // const logout = useAuthStore((state) => state.logout);
+  // const navigate = useNavigate();
 
-  const handleLogout = async () => {
-    try {
-      await logout();       // call logout function from the store
-      navigate("/login");   // redirect to login page
-    } catch (error) {
-      console.error("Logout failed:", error);
-    }
-  };
+  // const handleLogout = async () => {
+  //   try {
+  //     await logout();       // call logout function from the store
+  //     navigate("/login");   // redirect to login page
+  //   } catch (error) {
+  //     console.error("Logout failed:", error);
+  //   }
+  // };
 
   return (
     <div className="min-h-screen bg-slate-900 relative flex items-center justify-center p-4 overflow-hidden text-white">
       {/* bouton logout */}
-      <div className="absolute top-4 right-4 z-20">
+      {/* <div className="absolute top-4 right-4 z-20">
         <button
           onClick={handleLogout}
           className="px-4 py-2 bg-red-500 text-white rounded hover:bg-red-600"
         >
           Logout
         </button>
-      </div>
+      </div> */}
 
       {/* contenu principal chat */}
       <div className="relative w-full max-w-6xl h-[800px] z-10">
