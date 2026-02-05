@@ -9,7 +9,7 @@ import path from "path"
 import authRoutes from "./routes/auth.routes.js";
 import messageRoutes from "./routes/message.route.js"
 import { connectDB } from "./lib/db.js";
-
+import cors from "cors";
 // dotenv.config();
 console.log("MONGODB_URI =", ENV.MONGODB_URI);
 
@@ -18,6 +18,7 @@ const __dirname = path.resolve()
 //console.log le .env
 const PORT = ENV.PORT || 3000 ;  //si port undifined force 3000
 app.use(express.json()) //req.body sigin informations from auth.controller 
+app.use(cors({origin:ENV.CLIENT_URL, credentials:true})); // credentials allow frontend to send cookies to the backend 
 app.use(cookieParser())
 
 
