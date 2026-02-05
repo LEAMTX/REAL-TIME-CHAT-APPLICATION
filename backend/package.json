@@ -2,11 +2,17 @@
   "name": "backend",
   "version": "1.0.0",
   "main": "index.js",
-  "scripts": {
+ "scripts": {
   "dev": "nodemon src/server.js",
   "start": "node src/server.js",
-  "test": "jest --watchAll --config jest.config.mjs"
-},
+
+  "test": "jest --watchAll --config jest.config.mjs",
+
+  "test:once": "jest --config jest.config.mjs",
+  "test:routes": "jest tests/message.route.test.js --config jest.config.mjs",
+  "test:coverage": "jest --coverage --config jest.config.mjs"
+}
+,
   "keywords": [],
   "type": "module",
   "author": "",
