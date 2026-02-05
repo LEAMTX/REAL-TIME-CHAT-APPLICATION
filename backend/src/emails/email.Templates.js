@@ -18,7 +18,7 @@ export function createWelcomeEmailTemplate(name, clientURL) {
     background-color: #f5f5f5;
   ">
 
-    <!-- HEADER -->
+ 
     <div style="
       background: linear-gradient(to right, #36D1DC, #5B86E5);
       padding: 30px;
@@ -47,7 +47,7 @@ export function createWelcomeEmailTemplate(name, clientURL) {
       </h1>
     </div>
 
-    <!-- CONTENT -->
+
     <div style="
       background-color: #ffffff;
       padding: 35px;
@@ -79,7 +79,6 @@ export function createWelcomeEmailTemplate(name, clientURL) {
         </ul>
       </div>
 
-      <!-- CTA BUTTON (MIS EN VALEUR) -->
       <div style="
         text-align: center;
         margin: 40px 0 10px 0;
@@ -98,7 +97,7 @@ export function createWelcomeEmailTemplate(name, clientURL) {
             box-shadow: 0 6px 20px rgba(30,144,255,0.4);
           "
         >
-          🚀 Open Messenger
+           Open Messenger
         </a>
       </div>
 
@@ -116,7 +115,6 @@ export function createWelcomeEmailTemplate(name, clientURL) {
       </p>
     </div>
 
-    <!-- FOOTER -->
     <div style="
       text-align: center;
       padding: 20px;
