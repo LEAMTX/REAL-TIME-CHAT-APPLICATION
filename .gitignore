@@ -1,3 +1,6 @@
 node_modules
 .envrepo-clean/
 backend/.env
+node_modules/
+.env*
+repo-clean/
