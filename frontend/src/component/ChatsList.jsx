@@ -23,7 +23,7 @@ function ChatsList() {
           className="bg-cyan-500/10 p-4 rounded-lg cursor-pointer hover:bg-cyan-500/20 transition-colors"
           onClick={() => setSelectedUser(chat)}
         >
-          {/* FIX THE ONLINE STATUS AND MAKE IT WORKS WITH SOCKET  */}
+        {/* SOCKET IL MARCHE ONLINE STATUS ?  */}
           <div className="flex items-center gap-3">
             <div   className={`avatar ${Array.isArray(onlineUsers) && onlineUsers.includes(chat._id) ? "online" : "offline"
   }`}
