@@ -1,7 +1,25 @@
 services:
-  # ============================================
+
+  # SERVICE DATABASE (MongoDB)
+
+  mongo:
+    image: mongo:7
+    container_name: messenger_mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017" 
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: rootpassword
+      MONGO_INITDB_DATABASE: test
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - messenger_network
+
+  
   # SERVICE BACKEND (Node/Express)
-  # ============================================
+ 
   backend:
     build:
       context: ./backend
@@ -11,13 +29,14 @@ services:
       - "3000:3000"
     env_file:
       - ./backend/.env
+    depends_on:
+      - mongo
     networks:
       - messenger_network
     restart: unless-stopped
 
-  # ============================================
   # SERVICE FRONTEND (Vite build servi par Nginx)
-  # ============================================
+  
   frontend:
     build:
       context: ./frontend
@@ -34,3 +53,6 @@ services:
 networks:
   messenger_network:
     driver: bridge
+
+volumes:
+  mongo_data:

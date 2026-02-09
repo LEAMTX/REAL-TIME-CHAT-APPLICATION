@@ -1,4 +1,4 @@
-// import cloudinary from "../lib/cloudinary.js";
+import cloudinary from "../lib/cloudinary.js";
 // import { getReceiverSocketId, io } from "../lib/socket.js";
 import mongoose from "mongoose";
 import Message from "../models/message.js";
@@ -24,7 +24,7 @@ export const getMessagesByUserId = async (req, res) => {
     const myId = req.user._id;
     const { id: userToChatId } = req.params;
 
-    //Prevent CastError when id is "chats", "contacts", etc.
+   
     if (!mongoose.isValidObjectId(userToChatId)) {
       return res.status(400).json({ message: "Invalid user id" });
     }
@@ -42,14 +42,12 @@ export const getMessagesByUserId = async (req, res) => {
     return res.status(500).json({ error: "Internal server error" });
   }
 };
-
 export const sendMessage = async (req, res) => {
   try {
     const { text, image } = req.body;
     const { id: receiverId } = req.params;
     const senderId = req.user._id;
 
-    // Validate receiverId to avoid CastError
     if (!mongoose.isValidObjectId(receiverId)) {
       return res.status(400).json({ message: "Invalid receiver id" });
     }
@@ -69,14 +67,16 @@ export const sendMessage = async (req, res) => {
 
     let imageUrl;
     if (image) {
-      
-      return res.status(400).json({
-        message: "Image upload is not enabled (cloudinary not configured).",
-      });
-
-      
-      // const uploadResponse = await cloudinary.uploader.upload(image);
-      // imageUrl = uploadResponse.secure_url;
+      try {
+        const uploadResponse = await cloudinary.uploader.upload(image, {
+          folder: "chat_uploads",
+          resource_type: "image",
+        });
+        imageUrl = uploadResponse.secure_url;
+      } catch (err) {
+        console.log("Cloudinary upload error:", err?.message || err);
+        return res.status(400).json({ message: "Image upload failed." });
+      }
     }
 
     const newMessage = new Message({
@@ -87,12 +87,6 @@ export const sendMessage = async (req, res) => {
     });
 
     await newMessage.save();
-
-    // socket.io part (optional)
-    // const receiverSocketId = getReceiverSocketId(receiverId);
-    // if (receiverSocketId) {
-    //   io.to(receiverSocketId).emit("newMessage", newMessage);
-    // }
 
     return res.status(201).json(newMessage);
   } catch (error) {
